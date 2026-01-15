@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Meeting transcript generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <h1 class="title">Meeting transcript generator</h1>
+    <p class="subtitle">
+      Record or upload audio, transcribe it into text, and generate concise summaries.
+    </p>
+
+    <!-- ============ SECTION 1: Record / Upload ============ -->
+    <div class="card">
+      <div class="waveform"></div>
+      <div class="timer" id="timer">00:00:00</div>
+
+      <div class="controls">
+        <button id="recordBtn" class="btn primary">
+          🎙️ Start Recording
+        </button>
+
+        <span class="or-text">or</span>
+
+        <label class="btn secondary">
+          ⬆️ Upload a file
+          <input type="file" id="fileInput" accept="audio/*" hidden>
+        </label>
+      </div>
+
+      <audio id="audioPlayer" controls style="display:none; margin-top: 1rem;"></audio>
+
+      <div class="actions">
+        <button id="processBtn" class="btn primary wide">
+          Transcribe &amp; Summarize (our model)
+        </button>
+
+        <a id="downloadBtn" class="btn ghost" href="#" style="display:none;">
+          ⬇️ Download summary
+        </a>
+      </div>
+    </div>
+
+    <!-- OUTPUTS FOR UPLOAD / RECORD -->
+    <div class="output-container">
+      <div class="output-box">
+        <h2>Transcript (our model)</h2>
+        <!-- نستخدم نفس id القديم من أجل الـ JS -->
+        <pre id="transcriptBox" class="output-text"></pre>
+      </div>
+
+      <div class="output-box">
+        <h2>Transcript (Whisper)</h2>
+        <pre id="uploadWhisperTranscriptBox" class="output-text"></pre>
+      </div>
+
+      <div class="output-box">
+        <h2>Summary (our model)</h2>
+        <!-- نفس id القديم للـ summary -->
+        <pre id="summaryBox" class="output-text"></pre>
+      </div>
+
+      <div class="output-box">
+        <h2>Summary (pre-trained)</h2>
+        <pre id="uploadSummaryPretrainedBox" class="output-text"></pre>
+      </div>
+    </div>
+
+    <!-- ============ SECTION 2: LibriSpeech Dataset Demo ============ -->
+    <h2 style="margin-top: 3rem; margin-bottom: 0.75rem;">Dataset demo (LibriSpeech)</h2>
+    <p class="subtitle" style="margin-top: 0; margin-bottom: 1.5rem;">
+      Pick a random sample from the training set, compare your ASR model with Whisper, and summarize the transcript.
+    </p>
+
+    <div class="card">
+      <div class="dataset-controls" style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <button id="randomBtn" class="btn secondary">
+          🎲 Pick random dataset sample
+        </button>
+        <span id="sampleName" class="sample-label" style="color:#6b7280;">
+          No sample selected
+        </span>
+      </div>
+
+      <audio id="datasetAudio" controls style="width:100%; margin-top:1rem; display:none;"></audio>
+
+      <div class="controls" style="margin-top: 1.5rem; gap:0.75rem; flex-wrap:wrap;">
+        <button id="ourAsrBtn" class="btn primary">
+          🧠 Transcribe (our model)
+        </button>
+
+        <button id="whisperBtn" class="btn primary">
+          🤖 Transcribe (Whisper)
+        </button>
+
+        <button id="summarizeOursBtn" class="btn secondary">
+          📝 Summarize (our model)
+        </button>
+
+        <button id="summarizePreBtn" class="btn secondary">
+          📝 Summarize (pre-trained)
+        </button>
+      </div>
+    </div>
+
+    <div class="output-container" style="margin-top: 1.8rem;">
+      <div class="output-box">
+        <h2>Transcript (our model)</h2>
+        <pre id="ourTranscriptBox" class="output-text"></pre>
+      </div>
+      <div class="output-box">
+        <h2>Transcript (Whisper)</h2>
+        <pre id="whisperTranscriptBox" class="output-text"></pre>
+      </div>
+      <div class="output-box">
+        <h2>Summary (our model)</h2>
+        <pre id="summaryBoxOurs" class="output-text"></pre>
+      </div>
+      <div class="output-box">
+        <h2>Summary (pre-trained)</h2>
+        <pre id="summaryBoxPretrained" class="output-text"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

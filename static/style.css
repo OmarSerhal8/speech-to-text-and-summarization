@@ -1,0 +1,243 @@
+/* ============= Global ============= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #e3f0ff, #f5e9ff);
+  min-height: 100vh;
+  color: #111827;
+}
+
+/* الحاوية الأساسية للصفحة */
+.page {
+  max-width: 1000px;
+  width: 100%;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem 3rem;
+}
+
+/* ============= Titles ============= */
+
+.title {
+  font-size: 2.4rem;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.subtitle {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* ============= Cards ============= */
+
+.card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2rem 1.5rem 1.5rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+  margin-bottom: 1.5rem;
+}
+
+/* ============= Waveform & Timer ============= */
+
+.waveform {
+  height: 20px;
+  margin-bottom: 1rem;
+  background-image: radial-gradient(circle, #60a5fa 2px, transparent 2px);
+  background-size: 10px 10px;
+  opacity: 0.7;
+}
+
+.timer {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+/* ============= Controls & Buttons ============= */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.or-text {
+  color: #9ca3af;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: #111827;
+  color: #f9fafb;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+}
+
+.btn.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.4);
+}
+
+.btn.primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn.secondary {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+
+.btn.secondary:hover {
+  background: #f9fafb;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+.btn.ghost:hover {
+  background: #f9fafb;
+}
+
+.btn.wide {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+/* زر التسجيل أثناء التسجيل */
+.recording {
+  background: #b91c1c !important;
+  box-shadow: 0 10px 25px rgba(185, 28, 28, 0.35);
+}
+
+/* ============= Output boxes ============= */
+
+.output-container {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.output-box {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.output-box h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.output-text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+  color: #111827;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* Scrollbar خفيف للنصوص الطويلة */
+.output-text::-webkit-scrollbar {
+  width: 6px;
+}
+.output-text::-webkit-scrollbar-track {
+  background: transparent;
+}
+.output-text::-webkit-scrollbar-thumb {
+  background: #cbd5f5;
+  border-radius: 999px;
+}
+
+/* ============= Dataset demo section ============= */
+
+.dataset-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.sample-label {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+#datasetAudio {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* ============= Responsive tweaks ============= */
+
+@media (max-width: 640px) {
+  .page {
+    margin-top: 1.5rem;
+    padding: 0 1rem 2.5rem;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .actions {
+    margin-top: 1rem;
+  }
+
+  .btn.wide {
+    margin-top: 0.75rem;
+  }
+}
+.metrics {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-bottom: 0.4rem;
+}

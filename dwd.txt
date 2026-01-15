@@ -1,0 +1,8 @@
+# Ignore ML model files
+*.pt
+*.pth
+*.ckpt
+
+# Ignore model directories
+models/
+checkpoints/
